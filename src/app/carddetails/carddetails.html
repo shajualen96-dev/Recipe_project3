@@ -1,0 +1,166 @@
+<body>
+  <div class="lightbox-blanket">
+    <div class="pop-up-container">
+      <div class="pop-up-container-vertical">
+        <div class="pop-up-wrapper">
+          <div class="go-back" onclick="GoBack();"><i class="fa fa-arrow-left"></i>
+          </div>
+          <div class="product-details">
+            <div class="product-left">
+              <div class="product-info">
+                <div class="product-manufacturer">RECIPE
+                </div>
+                <div class="product-title">
+                  Food Products
+                </div>
+                <div class="product-price" price-data="320.03">
+                  {{ product.name }}
+                </div>
+              </div>
+              <div class="product-image">
+                <img src="{{ product.image }}" />
+              </div>
+            </div>
+            <div class="product-right">
+              <div class="product-description">
+                {{ product.instructions}}
+              </div>
+              <div class="product-available">
+                Available <span class="product-extended"><a href="#">Buy Extended Warranty</a></span>
+              </div>
+              <div class="product-rating">
+                <i class="fa fa-star rating" star-data="1"></i>
+                <i class="fa fa-star rating" star-data="2"></i>
+                <i class="fa fa-star rating" star-data="3"></i>
+                <i class="fa fa-star" star-data="4"></i>
+                <i class="fa fa-star" star-data="5"></i>
+                <div class="product-rating-details">(3.1 - <span class="rating-count">1203</span> reviews)
+                </div>
+
+              </div>
+              <div class="product-quantity">
+                <label for="product-quantity-input" class="product-quantity-label">cuisine</label>
+                <div class="product-quantity-subtract">
+                  <i class="fa fa-chevron-left"></i>
+                </div>
+                <div class ="cuisine">
+                  {{ product.cuisine }}
+                </div>
+                <div class="product-quantity-add">
+                  <i class=""></i>
+                </div>
+              </div>
+            </div>
+            <div class="product-bottom">
+              <div class="product-checkout">
+             Calories_Per_Serving
+                <div class="Calories_Per_Serving">
+				  {{ product.caloriesPerServing }}
+                </div>
+              </div>
+              <div class="product-checkout-actions">
+                <a class="Go_Category" href="http://localhost:4200/products" onclick="AddToCart(event);"> Go_Category</a>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="random-background">
+    <div class="itemlist">
+      <div class="itemlist-item-wrapper" onclick="OpenProduct(1);">
+        <div class="product-details">
+          <div class="">
+            <div class="product-info">
+
+              <div class="product-title" item-data="1">
+                
+              </div>
+              <div class="product_name" >
+              {{ product.name }}
+              </div>
+            </div>
+            <div class="product-image" item-data="1">
+              <img src="https://via.placeholder.com/300" />
+            </div>
+          </div>
+        </div>
+      </div>
+	</div>
+  </div>
+</body>
+
+
+
+
+
+<script type="text/javascript">
+
+//Go Back
+function OpenProduct(i){
+  var i = $('.product-image[item-data="'+i+'"] img');
+  var lbi = $('.lightbox-blanket .product-image img');
+  console.log($(i).attr("src"));
+  $(lbi).attr("src", $(i).attr("src"));  
+  $(".lightbox-blanket").toggle();
+    
+  $("#product-quantity-input").val("0");
+  CalcPrice (0);
+  
+}
+function GoBack(){
+  $(".lightbox-blanket").toggle();
+}
+
+//Calculate new total when the quantity changes.
+function CalcPrice (qty){
+  var price = $(".product-price").attr("price-data");
+  var total = parseFloat((price * qty)).toFixed(2);
+  $(".product-checkout-total-amount").text(total);
+}
+
+//Reduce quantity by 1 if clicked
+$(document).on("click", ".product-quantity-subtract", function(e){
+  var value = $("#product-quantity-input").val();
+  //console.log(value);
+  var newValue = parseInt(value) - 1;
+  if(newValue < 0) newValue=0;
+  $("#product-quantity-input").val(newValue);
+  CalcPrice(newValue);
+});
+
+//Increase quantity by 1 if clicked
+$(document).on("click", ".product-quantity-add", function(e){
+  var value = $("#product-quantity-input").val();
+  //console.log(value);
+  var newValue = parseInt(value) + 1;
+  $("#product-quantity-input").val(newValue);
+  CalcPrice(newValue);
+});
+
+$(document).on("blur", "#product-quantity-input", function(e){
+  var value = $("#product-quantity-input").val();
+  //console.log(value);
+  CalcPrice(value);
+});
+
+
+function AddToCart(e){
+  e.preventDefault();
+  var qty = $("#product-quantity-input").val();
+  if(qty === '0'){return;}
+  var toast = '<div class="toast toast-success">Added '+ qty +' to cart.</div>';  
+  $("body").append(toast);
+  setTimeout(function(){ 
+  $(".toast").addClass("toast-transition");
+    }, 100);
+  setTimeout(function(){      
+    $(".toast").remove();
+  }, 3500);
+}
+
+
+
+</script>

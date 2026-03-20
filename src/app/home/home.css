@@ -1,0 +1,30 @@
+
+.accordion-button {
+    background: #d4d1d1;
+    
+    color: #383737;
+    font-weight: 600;
+    border: none;
+}
+
+.accordion-button:not(.collapsed) {
+    background: #454545; 
+    color: #fff;
+}
+
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+
+.accordion-body {
+    background: rgba(220, 220, 218, 0.9); 
+    color: #333;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.accordion-button:hover {
+    background: #796b6b;
+}
